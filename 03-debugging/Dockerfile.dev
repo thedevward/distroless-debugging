@@ -1,0 +1,10 @@
+FROM cgr.dev/chainguard/python:latest-dev
+
+WORKDIR /app
+COPY --chown=65532:65532 app/app.py /app/app.py
+COPY --chown=65532:65532 app/settings.example.json /app/config/settings.json
+RUN mkdir -p /app/data && chown -R 65532:65532 /app/data
+
+USER 65532
+EXPOSE 8080
+CMD ["/app/app.py"]

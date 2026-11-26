@@ -1,0 +1,10 @@
+FROM cgr.dev/chainguard/python:latest
+
+WORKDIR /app
+COPY --chown=65532:65532 app/app.py /app/app.py
+COPY --chown=65532:65532 app/settings.example.json /app/config/settings.json
+# Note: Because 'cgr.dev/chainguard/python:latest' is distroless and has no shell, creating '/app/data' via a tiny placeholder file copied with --chown=65532:65532 ensures '/app/data' exists and is owned by 65532 without needing mkdir or chown binaries
+COPY --chown=65532:65532 app/settings.example.json /app/data/.keep
+
+EXPOSE 8080
+CMD ["/app/app.py"]
