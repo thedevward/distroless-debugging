@@ -4,7 +4,7 @@ When a container misbehaves in production, muscle memory takes over: pop the car
 
 Traditional base images like `python:3.12-slim` are like a convertible dragging a whole camping shop's inventory worth in a trailer. Shells, package managers, network tools, and dozens of binaries your app never touches. Great when something breaks at 2:00 AM, until a CVE drops in one of those extra packages and gives an attacker a foothold.
 
-**Distroless** images, i.e., Chainguard's Python images, work more like a sports car. Everything non-essential is stripped out: no `/bin/sh`, no `apt`, no `curl`, no `ping`. Just your code and the Python runtime.
+**Distroless** images, i.e., [Chainguard's Python images](https://images.chainguard.dev/directory/image/python/versions), work more like a sports car. Everything non-essential is stripped out: no `/bin/sh`, no `apt`, no `curl`, no `ping`. Just your code and the Python runtime.
 
 When a sports car breaks down, you don't weld a toolbox onto its roof. You send in a fast and light motorbike (an ephemeral debug sidecar) to inspect what went wrong, fix the underlying issue, and keep the production image clean instead.
 
